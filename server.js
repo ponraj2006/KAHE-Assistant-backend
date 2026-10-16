@@ -222,6 +222,24 @@ app.post("/api/chat", async (req, res) => {
   try {
     const text = question.trim();
 
+    
+    // Handle greetings without running RAG.
+    const greetingPattern =
+      /^(hi|hii+|hello|hey|hai|good morning|good afternoon|good evening)[!. ,]*$/i;
+
+    if (greetingPattern.test(text)) {
+      return res.json({
+        answer:
+          "Hello! 👋 I'm the KAHE Assistant. " +
+          "I can help you find campus rooms, locate facilities, " +
+          "learn about admissions, and get academic information. " +
+          "What would you like to know?",
+        type: "greeting",
+        sources: []
+      });
+    }
+
+
     // Basic navigation intent detection.
     const asksForLocation =
       /\b(where|locate|find|directions|navigate|how do i reach|how to reach)\b/i.test(text);
