@@ -1,0 +1,18 @@
+[
+  {
+    "building": "A Block",
+    "room": "204",
+    "department": "Computer Science",
+    "floor": 2,
+    "latitude": 10.1234,
+    "longitude": 76.1234
+  },
+  {
+    "building": "Central Library",
+    "room": "Main Hall",
+    "department": "Library",
+    "floor": 0,
+    "latitude": 10.1235,
+    "longitude": 76.1235
+  }
+]
