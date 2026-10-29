@@ -1,7 +1,8 @@
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = (process.env.KAHE_ASSISTANT_API_URL || "http://127.0.0.1:5000")
+  .replace(/\/+$/, "");
 
-export async function sendChatMessage(message) {
+async function sendChatMessage(message) {
   const response = await fetch(`${API_URL}/api/chat`, {
     method: "POST",
     headers: {
@@ -12,7 +13,7 @@ export async function sendChatMessage(message) {
 
   const data = await response.json();
 
-  if (!response.ok) {` `
+  if (!response.ok) {
     throw new Error(
       data.error || "Failed to contact KAHE Assistant"
     );
@@ -20,3 +21,5 @@ export async function sendChatMessage(message) {
 
   return data;
 }
+
+module.exports = { sendChatMessage };

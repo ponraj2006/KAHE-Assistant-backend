@@ -17,11 +17,11 @@
  * After running it, restart server.js (or call POST /api/admin/reload-chunks).
  */
 
-require("dotenv").config();
-
 const fs = require("fs");
 const path = require("path");
 const { MongoClient } = require("mongodb");
+
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 // Target size of each chunk in characters. Small chunks work best for small LLMs.
 const CHUNK_SIZE = 500;
@@ -104,7 +104,9 @@ async function embedBatch(texts) {
 async function main() {
   // Which file to ingest
   const fileName = process.argv[2] || "college-info.txt";
-  const filePath = path.resolve(fileName);
+  const filePath = process.argv[2]
+    ? path.resolve(fileName)
+    : path.join(__dirname, fileName);
 
   if (!fs.existsSync(filePath)) {
     throw new Error(`File not found: ${filePath}`);
