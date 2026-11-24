@@ -1,0 +1,23 @@
+KAHE website index report  (2026-11-16T15:36:32.008Z)
+Pages indexed: 120 (28 from cache) | PDFs indexed: 0 | Chunks: 1282
+Blog-style articles: 0 (limit 60) | Menu/footer lines removed: 25643
+Time: 9 min
+
+Key pages:
+  OK       vice-chancellor
+  OK       registrar
+  OK       chancellor
+  MISSING  deans
+  OK       controller
+  OK       finance
+  OK       admission
+  MISSING  hostel
+  OK       placement
+  MISSING  library
+  OK       contact
+
+Pages with very little text (may be built with JavaScript): 0
+
+Failed / skipped: 2
+  https://kahedu.edu.in/contact-us/ (HTTP 404)
+  https://kahedu.edu.in/odl-ol/ (fetch failed)
